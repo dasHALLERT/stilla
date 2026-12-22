@@ -91,7 +91,7 @@ function verifyMsg(msg, sigB64, signPubB64){
 /* ---------- E-Mail (Resend) ---------- */
 async function sendMail(env, to, subject, html, text){
   if(!env.RESEND_API_KEY) return {ok:false,error:"email-disabled"};
-  const from = env.MAIL_FROM || "stilla <noreply@getstilla.me>";
+  const from = env.MAIL_FROM || "stilla <info@getstilla.me>";
   try{
     const r=await fetch("https://api.resend.com/emails",{method:"POST",
       headers:{"Authorization":"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},
@@ -125,7 +125,7 @@ async function sendRecoverMail(env,email,numbers){
   return sendMail(env,email,"stilla – deine Nummer",html,"Deine stilla-Nummer(n): "+numbers.map(fmtNum).join(", "));
 }
 async function sendReportMail(env, rep){
-  const to = env.REPORT_TO || "abuse@getstilla.me";
+  const to = env.REPORT_TO || "info@getstilla.me";
   const esc = s => String(s==null?"":s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
   const html=mailShell(`<p><b>Neue Meldung</b></p>
     <p style="margin:4px 0">Gemeldete Nummer: <b>${fmtNum(rep.reported)}</b><br>

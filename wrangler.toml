@@ -13,4 +13,4 @@ binding = "ASSETS"
 # APP_URL ist optional – ohne Angabe nutzt der Worker automatisch seine eigene
 # Adresse für die E-Mail-Links. Nur setzen, wenn du eine eigene Domain nutzt.
 [vars]
-MAIL_FROM = "stilla <noreply@getstilla.me>"
+MAIL_FROM = "stilla <info@getstilla.me>"

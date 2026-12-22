@@ -24,7 +24,7 @@ let webpush=null;
 const VAPID_PUBLIC = process.env.VAPID_PUBLIC || "BBp8lGotK5Uoo2qFmxuTSSiAPq9PfaEKgS67ZjijzkIx0K8d6YgyM-z1kTMAXnv6PAXFBd3zFzTKJp-uj4m6m94";
 const VAPID_PRIVATE = process.env.VAPID_PRIVATE || "";
 if(VAPID_PRIVATE){
-  try{ webpush=require("web-push"); webpush.setVapidDetails("mailto:info@dashallert.de", VAPID_PUBLIC, VAPID_PRIVATE); }
+  try{ webpush=require("web-push"); webpush.setVapidDetails("mailto:info@getstilla.me", VAPID_PUBLIC, VAPID_PRIVATE); }
   catch(e){ console.log("  (web-push nicht verfügbar – Benachrichtigungen aus)"); }
 }else{
   console.log("  (VAPID_PRIVATE nicht gesetzt – Benachrichtigungen aus, siehe Render-Env)");
@@ -51,7 +51,7 @@ function body(req){ return new Promise(r=>{let d="";req.on("data",c=>d+=c);req.o
 /* ---------- E-Mail-Bestätigung (Resend) ---------- */
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const APP_URL        = process.env.APP_URL || "https://stilla-h5v4.onrender.com";
-const MAIL_FROM      = process.env.MAIL_FROM || "stilla <noreply@getstilla.me>";   // getstilla.me ist bei Resend verifiziert
+const MAIL_FROM      = process.env.MAIL_FROM || "stilla <info@getstilla.me>";   // getstilla.me ist bei Resend verifiziert
 const VERIFY_SECRET  = process.env.VERIFY_SECRET || crypto.randomBytes(32).toString("hex");  // ideal per ENV
 const b64url = b => Buffer.from(b).toString("base64").replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function signData(s){ return crypto.createHmac("sha256",VERIFY_SECRET).update(s).digest("base64").replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
@@ -127,7 +127,7 @@ async function sendRecoverMail(email,numbers){
 
 async function sendReportMail(rep){
   if(!RESEND_API_KEY) return {ok:false,error:"email-disabled"};
-  const to = process.env.REPORT_TO || "abuse@getstilla.me";
+  const to = process.env.REPORT_TO || "info@getstilla.me";
   const esc = s => String(s==null?"":s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
   const html=`<div style="font-family:system-ui,sans-serif;background:#10151e;color:#e8eef3;padding:28px;border-radius:14px;max-width:460px;margin:auto">
     <h2 style="font-family:Georgia,serif;color:#e8eef3">stilla</h2>
