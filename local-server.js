@@ -51,7 +51,7 @@ function body(req){ return new Promise(r=>{let d="";req.on("data",c=>d+=c);req.o
 /* ---------- E-Mail-Bestätigung (Resend) ---------- */
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const APP_URL        = process.env.APP_URL || "https://stilla-h5v4.onrender.com";
-const MAIL_FROM      = process.env.MAIL_FROM || "stilla <info@getstilla.me>";   // getstilla.me ist bei Resend verifiziert
+const MAIL_FROM      = process.env.MAIL_FROM || "stilla <noreply@getstilla.me>";   // getstilla.me ist bei Resend verifiziert
 const VERIFY_SECRET  = process.env.VERIFY_SECRET || crypto.randomBytes(32).toString("hex");  // ideal per ENV
 const b64url = b => Buffer.from(b).toString("base64").replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function signData(s){ return crypto.createHmac("sha256",VERIFY_SECRET).update(s).digest("base64").replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }

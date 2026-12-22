@@ -91,7 +91,7 @@ function verifyMsg(msg, sigB64, signPubB64){
 /* ---------- E-Mail (Resend) ---------- */
 async function sendMail(env, to, subject, html, text){
   if(!env.RESEND_API_KEY) return {ok:false,error:"email-disabled"};
-  const from = env.MAIL_FROM || "stilla <info@getstilla.me>";
+  const from = env.MAIL_FROM || "stilla <noreply@getstilla.me>";
   try{
     const r=await fetch("https://api.resend.com/emails",{method:"POST",
       headers:{"Authorization":"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},
