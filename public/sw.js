@@ -12,8 +12,8 @@ self.addEventListener("push", (e) => {
   try { if (e.data) data = Object.assign(data, e.data.json()); } catch (_) {}
   e.waitUntil(self.registration.showNotification(data.title || "stilla", {
     body: data.body || "Neue Nachricht",
-    icon: "/icon-192.png",
-    badge: "/icon-192.png",
+    icon: "/icon-192.png?v=2",
+    badge: "/icon-192.png?v=2",
     tag: "stilla",
     renotify: true,
     vibrate: [80, 40, 80]
