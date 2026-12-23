@@ -6,11 +6,11 @@
     "androidScheme": "https"
   },
   "android": {
-    "backgroundColor": "#58d5c9"
+    "backgroundColor": "#03091C"
   },
   "plugins": {
     "SplashScreen": {
-      "backgroundColor": "#58d5c9",
+      "backgroundColor": "#03091C",
       "androidScaleType": "CENTER_CROP",
       "showSpinner": false,
       "splashFullScreen": true,
